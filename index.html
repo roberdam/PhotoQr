@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#32211a">
+  <meta name="description" content="Transferí una imagen por códigos QR y recuperá el JPEG XL sin subir tus archivos." data-en-content="Share an image with QR codes and recover it as a JPEG XL file without uploading your files.">
+  <title>PhotoQr</title>
+  <meta name="application-name" content="PhotoQr">
+  <meta name="apple-mobile-web-app-title" content="PhotoQr">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body class="studio-open">
+  <section id="studio" aria-label="PhotoQr Instant">
+    <img id="wood" src="./walnut.jpg" alt="" aria-hidden="true">
+    <header class="desk-head">
+      <div class="studio-brand">
+        <span class="mini-icon"><i></i></span>
+        <strong>PhotoQr</strong>
+      </div>
+      <div class="desk-switch" role="group" aria-label="Modo" data-en-label="Mode">
+        <button id="toCamera" aria-pressed="true" data-en="Camera"><i data-lucide="camera"></i>Cámara</button>
+        <button id="toRoom" aria-pressed="false" data-en="Develop"><i data-lucide="images"></i>Revelado</button>
+      </div>
+      <div class="desktop-buttons">
+        <button id="studioLanguage" type="button" class="hardware language-toggle" aria-label="Cambiar a inglés" title="Cambiar a inglés">EN</button>
+        <button id="speaker" class="hardware" aria-label="Silenciar sonido" title="Silenciar sonido" data-en-label="Mute sound" data-en-title="Mute sound"><i data-lucide="volume-2"></i></button>
+        <button id="settingsBtn" class="hardware" aria-label="Ajustes y herramientas" title="Ajustes y herramientas" data-en-label="Settings &amp; tools" data-en-title="Settings &amp; tools"><i data-lucide="settings-2"></i></button>
+      </div>
+    </header>
+    <div class="worktop" id="instantCamera">
+      <div class="camera-wrap">
+        <div class="strap" aria-hidden="true">
+          <svg viewBox="0 0 400 300" fill="none">
+            <defs>
+              <path id="lanyard" d="M410 57C215 59 206 308 12 212L-100 151"/>
+              <pattern id="thread" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0l3 3M-1 2l2 2" stroke="#d5c4a4" stroke-width=".75" opacity=".3"/></pattern>
+            </defs>
+            <use href="#lanyard" stroke="#191817" stroke-width="40"/>
+            <use href="#lanyard" stroke="#312e29" stroke-width="36"/>
+            <use href="#lanyard" stroke="url(#thread)" stroke-width="34"/>
+            <use href="#lanyard" stroke="#151412" stroke-width="23"/>
+            <use href="#lanyard" stroke="#76695c" stroke-dasharray="3 3" stroke-width="22"/>
+            <use href="#lanyard" stroke="#23211e" stroke-width="19"/>
+            <use href="#lanyard" stroke="url(#thread)" stroke-width="17"/>
+          </svg>
+          <div class="clasp"></div>
+        </div>
+        <article class="instant-body" aria-label="Cámara instantánea" data-en-label="Instant camera">
+          <div class="shell">
+            <div class="face-top">
+              <div class="engraving"><i class="spectrum"></i><b>PhotoQr</b><em>Instant</em></div>
+              <div class="meter"><span class="lamp"></span><span id="indicator" data-en="READY">LISTA</span></div>
+            </div>
+            <div class="face-middle">
+              <div class="finder">
+                <div class="glass">
+                  <img id="camSample" src="./instant-demo.jpg" alt="Furgoneta junto al mar, foto de demostración" data-en-alt="Van by the sea, sample photo">
+                  <video id="camVideo" autoplay muted playsinline hidden></video>
+                  <div class="finder-overlay" aria-hidden="true">
+                    <div class="guide-grid"></div>
+                    <b class="reg r1"></b><b class="reg r2"></b><b class="reg r3"></b><b class="reg r4"></b>
+                    <div class="spot"></div>
+                    <span id="captureKind">DEMO</span>
+                    <span class="ratio">1:1</span>
+                    <span id="frameSize"></span>
+                    <span class="measure cm-wide" data-en="108.37 mm">108,37 mm</span>
+                    <span class="measure cm-tall" data-en="108.37 mm">108,37 mm</span>
+                  </div>
+                  <div id="focusFlash"></div>
+                  <div id="firing" hidden role="status"></div>
+                </div>
+              </div>
+              <div class="controls">
+                <div class="flash-plate" aria-hidden="true"><span></span></div>
+                <label for="filmSize" data-en="FORMAT">FORMATO</label>
+                <div class="film-selector">
+                  <select id="filmSize" aria-label="Formato del código" data-en-label="Code format">
+                    <option value="laser7">7 KiB</option>
+                    <option value="laser14">14 KiB</option>
+                    <option value="dense">QR</option>
+                  </select><i data-lucide="chevron-down"></i>
+                </div>
+                <div class="lens-control">
+                  <button id="filmTone" title="Cambiar tono de la película" aria-label="Cambiar tono de la película" data-en-title="Change film tone" data-en-label="Change film tone">
+                    <span class="wheel-grip"><span class="dial-face"></span></span>
+                  </button>
+                  <i class="dial-dot"></i><i class="dial-dot"></i><i class="dial-dot"></i>
+                </div>
+                <span id="toneName">NATURAL</span>
+                <button id="camShutter" aria-label="Sacar foto" title="Sacar foto · Espacio" disabled data-en-label="Take photo" data-en-title="Take photo · Space">
+                  <span class="red-key"></span>
+                </button>
+                <span class="shutter-label" data-en="SHOOT">DISPARAR</span>
+              </div>
+            </div>
+          </div>
+          <div class="grip">
+            <div class="io-strip">
+              <button class="keycap" id="liveBtn"><i data-lucide="camera"></i><span id="liveLabel" data-en="Turn on camera">Activar cámara</span></button>
+              <button class="keycap" id="fromFile" data-en="Load photo"><i data-lucide="image-plus"></i>Cargar foto</button>
+              <button class="keycap" id="camFlip" aria-label="Cambiar cámara" title="Cambiar cámara" data-en-label="Switch camera" data-en-title="Switch camera"><i data-lucide="switch-camera"></i></button>
+              <button class="keycap" id="frameGrid" aria-label="Mostrar cuadrícula" title="Cuadrícula" aria-pressed="false" data-en-label="Show grid" data-en-title="Grid"><i data-lucide="grid-3x3"></i></button>
+            </div>
+            <div class="eject"><div></div></div>
+          </div>
+        </article>
+        <div class="ejected" hidden><div><canvas id="flyingCode"></canvas></div></div>
+      </div>
+      <aside class="copies">
+        <div class="script-note" aria-hidden="true">
+          <span id="copyLabel" data-en="Test print">Copia de prueba</span>
+          <svg viewBox="0 0 48 55" fill="none"><path d="M4 5Q44 4 36 49M24 36L36 50L45 34" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        </div>
+        <button id="stackBtn" class="stack" aria-label="Ver copia de prueba y su código" title="Ver copia y código" data-en-label="View test print and its code" data-en-title="View print and code">
+          <span class="behind print-paper"><img id="backImage" alt="" src="./instant-demo.jpg"></span>
+          <span class="front print-paper">
+            <img id="golden" src="./golden.jpg" alt="Palmeras al atardecer" data-en-alt="Palm trees at sunset">
+            <canvas id="latest" hidden></canvas>
+            <span class="handwriting" id="stackName" data-en="Sunset">Atardecer</span>
+            <span class="stamp" id="stackCount" data-en="No. 00">N° 00</span>
+          </span>
+        </button>
+        <div class="copy-actions">
+          <button id="openCopy" class="hardware" data-en="View code"><i data-lucide="qr-code"></i>Ver código</button>
+        </div>
+      </aside>
+    </div>
+    <div class="worktop" id="darkroom" hidden>
+      <div class="rack">
+        <div class="cord"></div>
+        <div class="hanging">
+          <div class="peg" aria-hidden="true"></div>
+          <div class="print-paper" id="roomPrint">
+            <div id="filmPhoto" data-ready="false">
+              <canvas id="roomCanvas" aria-label="Foto revelada desde el código" data-en-label="Photo developed from the code"></canvas>
+              <div class="liquid"></div>
+              <span id="roomWait" role="status" data-en="Preparing print…">Preparando la copia…</span>
+            </div>
+            <div class="handwriting" id="roomLabel"></div><span id="roomNumber" class="stamp"></span>
+          </div>
+        </div>
+      </div>
+      <div class="console">
+        <div class="panel-top"><i class="screw"></i><div class="spectrum"></div><i class="screw"></i></div>
+        <h1 data-en="Develop">Revelado</h1>
+        <div class="panel-meter">
+          <div><span id="roomLed" class="lamp"></span><span id="roomStatus" role="status" data-en="WAITING FOR PHOTO">ESPERANDO FOTO</span></div>
+          <span id="roomStats"></span>
+          <div id="bath"><span></span></div>
+        </div>
+        <div class="room-controls">
+          <button class="keycap" id="scanPaper" data-en="Scan code"><i data-lucide="scan-line"></i>Escanear código</button>
+          <button class="keycap" id="loadPaper" data-en="Load code"><i data-lucide="folder-open"></i>Cargar código</button>
+        </div>
+        <button id="viewAR" class="keycap" data-en="View in AR"><i data-lucide="scan-eye"></i>Vista aumentada</button>
+        <div class="r-divider"></div>
+        <button id="savePrint" class="orange-action" data-en="Save photo"><i data-lucide="download"></i>Guardar foto</button>
+        <div class="room-links">
+          <button id="saveJXL"><i data-lucide="file-image"></i>JPEG XL</button>
+          <button id="seeBack" data-en="View code"><i data-lucide="qr-code"></i>Ver código</button>
+        </div>
+        <div class="panel-base"><i class="screw"></i><i class="ribs"></i><i class="screw"></i></div>
+      </div>
+    </div>
+    <div class="desk-foot">
+      <button id="rollBtn" data-en="Camera roll"><i data-lucide="gallery-horizontal-end"></i>Carrete <span id="rollCount">0</span></button>
+      <div id="deskHint" data-en="Try the sample photo or turn on the camera.">Probá con la foto de muestra o activá la cámara.</div>
+      <button id="deskHelp" data-en="Quick guide"><i data-lucide="circle-help"></i>Guía rápida</button>
+    </div>
+    <dialog class="retro-dialog" id="printDialog">
+      <button class="quit" aria-label="Cerrar" data-en-label="Close"><i data-lucide="x"></i></button>
+      <div class="print-paper" id="slip">
+        <canvas id="proofCode" aria-label="Código con los datos de la foto" data-en-label="Code containing the photo data"></canvas>
+        <div class="handwriting" id="proofTitle"></div>
+        <span id="proofStamp" class="stamp"></span>
+        <button class="magnify" id="zoomButton" aria-label="Ampliar el código" title="Ampliar" data-en-label="Enlarge code" data-en-title="Enlarge"></button>
+      </div>
+      <div id="codeInfo"></div>
+      <div class="proof-buttons">
+        <button id="developShot" class="orange-action" data-en="Develop photo"><i data-lucide="images"></i>Revelar foto</button>
+        <button id="saveCode" class="keycap" data-en="Save code"><i data-lucide="download"></i>Guardar código</button>
+        <button id="paperPrint" class="keycap" title="Imprimir código al 100 %" aria-label="Imprimir código" data-en-title="Print code at 100% scale" data-en-label="Print code"><i data-lucide="printer"></i></button>
+      </div>
+    </dialog>
+    <dialog class="retro-dialog" id="zoomCode" aria-label="Código ampliado" data-en-label="Enlarged code">
+      <canvas id="zoomCanvas"></canvas>
+      <button id="zoomClose" aria-label="Cerrar ampliación" title="Cerrar ampliación" data-en-label="Close enlarged view" data-en-title="Close enlarged view"></button>
+    </dialog>
+    <dialog class="retro-dialog" id="readDialog">
+      <button class="quit" aria-label="Cerrar" data-en-label="Close"><i data-lucide="x"></i></button>
+      <h2 data-en="Scan code">Escanear código</h2>
+      <h2 id="arTitle" data-en="AR view">Vista aumentada</h2>
+      <div class="reader-glass"><video id="readVideo" playsinline muted autoplay></video><canvas id="arPhoto" hidden aria-label="Foto sobre el código" data-en-label="Photo over the code"></canvas></div>
+      <p id="scanHint" data-en="Face the code straight on and keep all four corners in focus.">Enfocá de frente las cuatro esquinas del código.</p>
+      <button id="arOpen" class="orange-action" hidden data-en="Develop photo">Revelar foto</button>
+      <button class="keycap" id="scanFallback" data-en="Use a photo of the code"><i data-lucide="folder-open"></i>Usar una foto del código</button>
+    </dialog>
+    <dialog class="retro-dialog" id="roll">
+      <button class="quit" aria-label="Cerrar" data-en-label="Close"><i data-lucide="x"></i></button>
+      <h2 data-en="Camera roll">Carrete</h2>
+      <p data-en="Your last 8 shots stay in memory until you close or reload the app. Open a print to save its code.">Las últimas 8 tomas se guardan en memoria hasta cerrar o recargar la app. Abrí una copia para guardar su código.</p>
+      <div id="rollItems"></div>
+    </dialog>
+    <dialog class="retro-dialog" id="prefs">
+      <button class="quit" aria-label="Cerrar" data-en-label="Close"><i data-lucide="x"></i></button>
+      <h2 data-en="Settings &amp; tools">Ajustes y herramientas</h2>
+      <div class="menu-list">
+        <button id="showGuide" data-en="Quick guide"><i data-lucide="circle-help"></i>Guía rápida</button>
+        <button id="advanced" data-en="QR and sequence tools"><i data-lucide="sliders-horizontal"></i>Herramientas de QR y secuencias</button>
+        <button id="restoreDemo" data-en="Restore sample photo"><i data-lucide="sun"></i>Volver a la foto de muestra</button>
+        <button id="installApp" hidden data-en="Install PhotoQr"><i data-lucide="monitor-down"></i>Instalar PhotoQr</button>
+      </div>
+      <p id="cacheNote" data-en="Photos are processed on this device and never uploaded.">El procesamiento es local. Las imágenes no se suben a internet.</p>
+      <a href="./NOTICE.txt" target="_blank" rel="noopener" data-en-download="Licenses.txt" data-en="Software licenses">Licencias de software</a>
+      <span aria-hidden="true"> · </span><a href="https://github.com/roberdam/PhotoQr" target="_blank" rel="noopener noreferrer" data-en="Source on GitHub">Código en GitHub</a>
+    </dialog>
+    <dialog class="retro-dialog" id="guide">
+      <button class="quit" aria-label="Cerrar" data-en-label="Close"><i data-lucide="x"></i></button>
+      <h2 data-en="Quick guide">Guía rápida</h2>
+      <h3 data-en="01 · Frame your shot">01 · Encuadrá</h3>
+      <p data-en="Turn on the camera or load a photo. The camera captures the square you see in the viewfinder. Turn the dial to switch between natural, warm and black and white. The measurements in millimeters show the size of the code printed at 100% scale. The pixel dimensions refer to the crop before compression.">Activá la cámara o cargá una foto. Se captura el cuadrado visible. La rueda cambia entre color natural, cálido y blanco y negro. Los milímetros indican el lado del código impreso al 100 %. Los píxeles indican el recorte de entrada, antes de comprimir.</p>
+      <h3 data-en="02 · Take a photo">02 · Dispará</h3>
+      <p data-en="Press the red shutter button or the space bar to compress the photo as a lossy JPEG XL and store it in a single code. A 7 KiB laser code measures 108.37 mm per side, a 14 KiB laser code 146.30 mm and a standard QR code 62.65 mm. The final resolution depends on the scene.">El botón rojo o la barra espaciadora crea un JPEG XL con pérdida y lo guarda en un único código. Láser de 7 KiB mide 108,37 mm, láser de 14 KiB mide 146,30 mm y el QR estándar mide 62,65 mm. La resolución final depende de la escena.</p>
+      <h3 data-en="03 · Develop your photo">03 · Revelá</h3>
+      <p data-en="Tap “Develop photo” or open Develop and load a photo of the code. You need PhotoQr to read laser codes. Print on white paper at 600 dpi with “Fit to page” turned off. Anyone with the code can recover the photo.">Usá «Revelar foto» o cargá una foto del código en Revelado. Las matrices láser requieren PhotoQr. Imprimí en blanco a 600 ppp y sin ajustar la página. Cualquiera que tenga el código puede recuperar la foto.</p>
+      <p data-en="Reloading clears the camera roll. Save your prints before you leave. Camera access requires HTTPS or localhost. On your phone, you can add PhotoQr to your home screen.">El carrete se borra al recargar. Guardá tus copias antes de salir. La cámara requiere acceso por HTTPS o localhost. En el teléfono podés agregar la PWA a la pantalla de inicio.</p>
+    </dialog>
+    <input type="file" hidden id="incoming" accept="image/jpeg,image/png,image/webp,image/heic,image/avif">
+    <input type="file" hidden id="readPaper" accept=".jxl,image/jxl,image/jpeg,image/png,image/webp,image/heic">
+    <div id="studioNote" hidden role="status"></div>
+  </section>
+  <div id="instSheet">
+    <strong>PhotoQr Instant</strong>
+    <div id="printLabel"></div>
+    <canvas id="sheetCode"></canvas>
+    <p data-en="In PhotoQr, open Develop and load a photo of the code.">En PhotoQr, elegí Revelado y cargá una foto del código.</p>
+    <p data-en="Print at 100% scale on A4 paper. Turn off “Fit to page”.">Imprimí al 100 % en papel A4, sin ajustar a página.</p>
+    <div class="ruler">50 mm</div>
+  </div>
+
+  <header class="top"><div class="wrap top-inner">
+    <div class="brand"><img src="./icon.svg" alt="" width="36" height="36">PhotoQr</div>
+    <div class="top-links">
+      <span class="status" title="Disponible sin conexión" id="offline" hidden data-en-title="Available offline" data-en="Available offline">Disponible sin conexión</span>
+      <button id="install" hidden data-en="Install"><i data-lucide="monitor-down"></i>Instalar</button>
+      <button id="toolsLanguage" type="button" class="language-toggle" aria-label="Cambiar a inglés" title="Cambiar a inglés">EN</button>
+      <button id="goInstant" data-en="Camera"><i data-lucide="camera"></i>Cámara</button>
+      <button id="help" data-en="How it works"><i data-lucide="circle-help"></i>Cómo funciona</button>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1 id="title" data-en="Image to QR">Imagen a QR</h1>
+        <p id="lead" data-en="Turn an image into QR codes and recover it as a JPEG XL file.">Convertí una imagen en códigos QR para recuperarla como JPEG XL.</p>
+      </div>
+      <nav aria-label="Modo de conversión" data-en-label="Conversion mode">
+        <button id="generate" aria-pressed="true" data-en="Generate QR"><i data-lucide="qr-code"></i>Generar QR</button>
+        <button id="scan" aria-pressed="false" data-en="Scan"><i data-lucide="scan-line"></i>Escanear</button>
+      </nav>
+    </div>
+    <div id="notice" class="notice" role="alert" hidden></div>
+    <section id="send" class="cards" aria-label="Generar códigos" data-en-label="Generate codes">
+      <article id="source" class="card">
+        <div class="heading">
+          <h2 data-en="Source image"><i data-lucide="image"></i>Imagen de origen</h2>
+          <button id="upload" class="soft" data-en="Load image"><i data-lucide="upload"></i>Cargar imagen</button>
+          <input id="file" type="file" accept=".jxl,image/jxl,image/jpeg,image/png,image/webp" hidden>
+        </div>
+        <div id="art" class="art">
+          <canvas id="preview" width="640" height="320" aria-label="Vista previa JPEG XL" hidden data-en-label="JPEG XL preview"></canvas>
+          <span id="pictureNote" data-en="Preparing image…">Preparando imagen…</span>
+          <span id="example" hidden data-en="Sample">Ejemplo</span>
+        </div>
+        <div class="file-info">
+          <span class="file-badge"><i data-lucide="file-image"></i></span>
+          <div class="name"><strong id="filename" data-en="Sunset.jxl">Atardecer.jxl</strong><small id="details" data-en="Encoding…">Codificando…</small></div>
+          <button id="downloadJxl" class="square" title="Descargar JPEG XL" aria-label="Descargar JPEG XL" data-en-title="Download JPEG XL" data-en-label="Download JPEG XL"><i data-lucide="download"></i></button>
+        </div>
+        <div class="settings">
+          <div>
+            <label for="quality" data-en="JXL conversion">Conversión a JXL</label>
+            <div class="choice">
+              <select id="quality">
+                <option value="fit" data-en="Fit to 1 code">Ajustar a 1 código</option>
+                <option value="320" data-en="Compact">Compacta</option>
+                <option value="640" selected data-en="Balanced">Equilibrada</option>
+                <option value="1280" data-en="More detail">Más detalle</option>
+                <option value="raw" hidden data-en="Unchanged">Sin cambios</option>
+              </select>
+              <i data-lucide="chevron-down"></i>
+            </div>
+          </div>
+          <div>
+            <label for="profile" data-en="Code type">Tipo de código</label>
+            <div class="choice">
+              <select id="profile">
+                <option value="laser7" data-en="Laser · 7 KiB">Láser · 7 KiB</option>
+                <option value="laser14" data-en="Laser · 14 KiB">Láser · 14 KiB</option>
+                <option selected value="mobile" data-en="Mobile · V20-M">Móvil · V20-M</option>
+                <option value="medium" data-en="Dense · V30-M">Denso · V30-M</option>
+                <option value="dense" data-en="Maximum · V40-L">Máximo · V40-L</option>
+              </select>
+              <i data-lucide="chevron-down"></i>
+            </div>
+          </div>
+        </div>
+        <p class="hint"><i data-lucide="info"></i><span id="capacity" data-en="Up to 618 bytes per QR code with medium error correction.">Hasta 618 bytes por QR con corrección media.</span></p>
+      </article>
+      <article id="output" class="card">
+        <div class="heading">
+          <h2><i data-lucide="qr-code"></i><span id="qrtitle" data-en="QR sequence">Secuencia QR</span><span class="chip" id="total" hidden></span></h2>
+          <button class="square" id="expand" aria-label="Ampliar QR" title="Ampliar QR" data-en-label="Enlarge QR code" data-en-title="Enlarge QR code"><i data-lucide="maximize"></i></button>
+        </div>
+        <div id="stage">
+          <div class="qr-area">
+            <div class="brackets">
+              <b></b><b></b><b></b><b></b>
+              <canvas id="qr" width="630" height="630" aria-label="Código QR" data-en-label="QR code"></canvas>
+            </div>
+            <span id="working" role="status" data-en="Generating QR code…">Generando QR…</span>
+          </div>
+          <div class="player" id="player">
+            <div id="counter" aria-live="off">1 / 1</div>
+            <div class="playbuttons">
+              <button id="previous" aria-label="QR anterior" title="QR anterior" data-en-label="Previous QR code" data-en-title="Previous QR code"><i data-lucide="skip-back"></i></button>
+              <button id="play" aria-label="Reproducir" title="Reproducir" data-en-label="Play" data-en-title="Play"><i data-lucide="play"></i></button>
+              <button id="next" aria-label="QR siguiente" title="QR siguiente" data-en-label="Next QR code" data-en-title="Next QR code"><i data-lucide="skip-forward"></i></button>
+            </div>
+            <div class="speed">
+              <select id="speed" title="Velocidad de reproducción" aria-label="Velocidad de reproducción" data-en-title="Playback speed" data-en-label="Playback speed">
+                <option value="2000" data-en="0.5×">0,5×</option><option value="1000" selected>1×</option>
+                <option value="500">2×</option><option value="333">3×</option>
+              </select><i data-lucide="chevron-down"></i>
+            </div>
+          </div>
+          <input type="range" min="1" max="2" value="1" id="position" aria-label="Posición de la secuencia" data-en-label="Position in sequence">
+          <div id="paperTools" hidden>
+            <span id="measure"></span>
+            <button class="soft" id="printAction" data-en="Print"><i data-lucide="printer"></i>Imprimir</button>
+          </div>
+          <p id="one" hidden data-en="The entire image fits in this QR code.">La imagen completa cabe en este QR.</p>
+        </div>
+        <div class="actions">
+          <button class="primary" id="download"><i data-lucide="download"></i><span id="downloadLabel" data-en="Download QR">Descargar QR</span></button>
+          <button class="secondary" id="verify" data-en="Test scan"><i data-lucide="scan-eye"></i>Probar lectura</button>
+        </div>
+      </article>
+    </section>
+    <section id="receive" class="cards" aria-label="Recuperar imagen" hidden data-en-label="Recover image">
+      <article id="reader" class="card">
+        <div class="heading"><h2 data-en="Code scanner"><i data-lucide="scan-line"></i>Lector de códigos</h2></div>
+        <div id="view">
+          <video muted playsinline id="video" hidden></video>
+          <span id="liveCount" hidden data-en="Looking for QR codes…">Buscando QR…</span>
+          <div id="cameraHint"><i data-lucide="scan-qr-code"></i><strong data-en="Scan the code">Escaneá el código</strong><p data-en="For a printed code, load a photo taken straight on with all four circles visible. You can also use the camera.">Para papel, cargá una foto de frente con los cuatro círculos visibles. También podés usar la cámara.</p></div>
+          <div id="doneHint" hidden><i data-lucide="circle-check"></i><strong data-en="Scan complete">Lectura completa</strong><p data-en="All codes verified successfully.">Todos los códigos se verificaron correctamente.</p><button class="soft" id="again" data-en="Scan again"><i data-lucide="rotate-ccw"></i>Nueva lectura</button></div>
+        </div>
+        <div class="actions">
+          <button class="primary" id="camera"><i data-lucide="camera"></i><span id="cameraText" data-en="Open camera">Abrir cámara</span></button>
+          <button class="secondary" id="import" data-en="Load QR"><i data-lucide="upload"></i>Cargar QR</button>
+          <input id="photos" type="file" accept="image/png,image/jpeg,image/webp,.zip,application/zip" multiple hidden>
+        </div>
+        <p class="hint" data-en="Select multiple PNG, JPG or WebP files, or a PhotoQr ZIP file."><i data-lucide="info"></i>Podés cargar varios PNG, JPG, WebP o el ZIP de PhotoQr.</p>
+      </article>
+      <article class="card" id="result">
+        <div class="heading">
+          <h2 data-en="Recovered image"><i data-lucide="file-image"></i>Imagen recuperada</h2>
+          <button id="reset" class="square" title="Reiniciar lectura" aria-label="Reiniciar lectura" data-en-title="Reset scanner" data-en-label="Reset scanner"><i data-lucide="rotate-ccw"></i></button>
+        </div>
+        <div class="art" id="resultArt">
+          <canvas id="recovered" hidden aria-label="Imagen reconstruida" data-en-label="Reconstructed image"></canvas>
+          <div id="placeholder"><i data-lucide="image"></i><span id="resultNote" data-en="Waiting for the first QR code">Esperando el primer código QR</span></div>
+        </div>
+        <div class="progressline">
+          <strong id="received" data-en="Codes scanned">Códigos leídos</strong><span id="percent" data-en="0%">0 %</span>
+        </div>
+        <progress id="progress" value="0" max="1"></progress>
+        <p id="scanNote" role="status" data-en="Scan in any order. Duplicates are ignored.">El orden de lectura no importa. Los repetidos se ignoran.</p>
+        <div id="success" hidden>
+          <span data-en="SHA-256 verified"><i data-lucide="circle-check"></i>SHA-256 verificado</span>
+          <small id="receivedDetails"></small>
+        </div>
+        <button id="save" class="primary" disabled data-en="Download JPEG XL"><i data-lucide="download"></i>Descargar JPEG XL</button>
+      </article>
+    </section>
+    <footer data-en="All processing happens on your device. Your images are never uploaded."><i data-lucide="lock-keyhole"></i>Todo se procesa en tu dispositivo. Tus imágenes no se suben a internet.</footer>
+  </main>
+  <dialog id="large">
+    <div class="heading"><h2>PhotoQr</h2><button class="square close" aria-label="Cerrar" data-en-label="Close"><i data-lucide="x"></i></button></div>
+  </dialog>
+  <dialog id="about">
+    <div class="heading"><h2 data-en="How PhotoQr works">Cómo funciona PhotoQr</h2><button class="square close" aria-label="Cerrar" data-en-label="Close"><i data-lucide="x"></i></button></div>
+    <ol>
+      <li data-en="PhotoQr preserves existing .jxl files exactly. For JPG, PNG or WebP images, it creates a lossy JPEG XL file. Choose a maximum length of 320, 640 or 1280 px for the longest side. “Fit to 1 code” reduces resolution and quality until the image fits."><strong data-en="Choose an image.">Elegí una imagen.</strong> Un .jxl se conserva íntegro. Para JPG, PNG o WebP, la app crea un JPEG XL con pérdida. Las opciones limitan el lado mayor a 320, 640 o 1280 px. «Ajustar a 1 código» reduce la resolución y la calidad hasta que entre.</li>
+      <li data-en="Mobile stores up to 618 bytes per QR code and Dense stores up to 1,322. Both use medium error correction. Maximum holds up to 2,905 bytes with low error correction. If the image fits in one QR code, PhotoQr chooses the smallest version at that correction level. If a code is hard to scan, try Mobile and enlarge the code."><strong data-en="Choose a profile.">Elegí el perfil.</strong> Móvil guarda hasta 618 bytes por QR y Denso, 1.322. Ambos usan corrección media. Máximo guarda hasta 2.905 bytes con corrección baja. Si entra en un solo QR, PhotoQr elige la versión más pequeña del nivel indicado. Si cuesta leerlo, usá Móvil y ampliá el QR.</li>
+      <li data-en=", choose 7 or 14 KiB and select “Print”. Use A4 paper at 100% scale. Turn off “Fit to page” and toner saving. You need PhotoQr to read this custom format. “Fit to 1 code” may reduce quality and resolution. Existing JXL files remain unchanged."><strong data-en="To print on a laser printer">Para imprimir en láser</strong>, elegí 7 o 14 KiB y usá «Imprimir» en A4, escala 100 %, sin ajuste ni ahorro de tóner. El formato propio requiere PhotoQr. La opción «Ajustar a 1 código» puede reducir calidad y resolución. Los JXL existentes se mantienen intactos.</li>
+      <li data-en="The sequence loops. Download a single code as a PNG or multiple codes as a ZIP file. “Test scan” reads the generated QR codes directly from their pixels."><strong data-en="Play or download the QR codes.">Reproducí o descargá los QR.</strong> La secuencia se repite. Descargá un PNG si es un solo código o un ZIP si son varios. «Probar lectura» lee los QR generados desde sus píxeles.</li>
+      <li data-en="Open “Scan” and use the camera over HTTPS or localhost, or load the files. You need every distinct QR code. Once PhotoQr verifies the hash, download the .jxl file."><strong data-en="Recover the file.">Recuperá el archivo.</strong> En «Escanear» usá la cámara con HTTPS o localhost, o cargá los archivos. Se necesitan todos los QR distintos. Cuando se verifique el hash, descargá el .jxl.</li>
+    </ol>
+    <p data-en="These QR codes contain JXQ1 binary data. Use PhotoQr to read them. Anyone with the sequence can recover your file. Images are unencrypted and cleared when you close the app.">Los QR contienen datos binarios JXQ1. Usá PhotoQr para leerlos. Cualquiera con la secuencia puede recuperar tu archivo. No hay cifrado ni almacenamiento de tus imágenes al cerrar.</p>
+    <p data-en="To install PhotoQr, open your browser menu and choose “Install” or “Add to Home Screen”. A green dot means the app is ready to use offline.">Para instalarla, abrí el menú del navegador y elegí «Instalar» o «Agregar a pantalla de inicio». El punto verde indica que ya funciona sin conexión.</p>
+    <a href="./NOTICE.txt" target="_blank" rel="noopener" data-en-download="Licenses.txt" data-en="Software licenses">Licencias de software</a>
+      <span aria-hidden="true"> · </span><a href="https://github.com/roberdam/PhotoQr" target="_blank" rel="noopener noreferrer" data-en="Source on GitHub">Código en GitHub</a>
+  </dialog>
+  <dialog id="task">
+    <div class="heading"><h2 id="taskName" data-en="Reading codes">Leyendo códigos</h2></div>
+    <progress id="taskProgress" value="0" max="1"></progress>
+    <div class="task-bottom"><span id="taskCount"></span><button id="cancel" class="secondary" data-en="Cancel">Cancelar</button></div>
+  </dialog>
+  <div id="sheet">
+    <strong data-en="PhotoQr · Laser printing">PhotoQr · Impresión láser</strong>
+    <p id="printInfo"></p>
+    <canvas id="printCanvas"></canvas>
+    <p data-en="Scan with PhotoQr or load a sharp photo of the entire code.">Escaneá con PhotoQr o cargá una foto nítida del código completo.</p>
+    <p data-en="Print at 100% scale on white paper. Turn off “Fit to page”.">Imprimí al 100 % en papel blanco, sin ajuste a página.</p>
+    <p class="ruler">50 mm</p>
+  </div>
+</body>
+</html>

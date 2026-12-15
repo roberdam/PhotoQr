@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.zip
+.DS_Store
+
+tmp/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.log
+.npmrc

@@ -1,0 +1,16 @@
+{
+  "name": "PhotoQr",
+  "short_name": "PhotoQr",
+  "description": "Take a photo, save it in a code and develop it offline.",
+  "id": "./",
+  "start_url": "./?lang=en",
+  "scope": "./",
+  "lang": "en",
+  "display": "standalone",
+  "background_color": "#32211a",
+  "theme_color": "#32211a",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
