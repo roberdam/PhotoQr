@@ -6,7 +6,7 @@ PhotoQR al rescate, transforma tus fotos en un codigo QR que puedes tener impres
 
 A diferencia de un codigo QR normal que se transforma en un URL que redirige a un documento, PhotoQR codifica el contenido de la foto dentro del QR, por lo que no necesitaras internet para decodificarla y la foto queda guardada fisicamente en el papel como una foto normal, inclusive a full color!.
 
-La app es una PWA que esta en una sola hoja html y puedes instalarla en tu dispositivo como una app.
+La edición portátil permite crear y leer códigos sin conexión con un único archivo, [PhotoQr.html](PhotoQr.html). Para instalar PhotoQr como aplicación web progresiva (PWA), abrí la [versión web](https://roberdam.com/photoqr/) por HTTPS.
 
 Al abrir la PWA se ve una cámara instantánea sobre una mesa. No hace falta permiso de cámara para probar el disparador rojo con la foto de muestra. Para empezar con la versión portátil, abrí [PhotoQr.html](PhotoQr.html) en Chrome de escritorio. Para instalarla en un móvil, serví la carpeta `dist` por HTTPS y agregá la aplicación a la pantalla de inicio. Si ya tenías la versión anterior en caché, cerrá las pestañas de PhotoQr y abrí la app otra vez.
 
@@ -117,6 +117,10 @@ El receptor valida la cabecera y el CRC, calcula el total de partes, rechaza sec
 Los archivos y el progreso de lectura permanecen en memoria. La caché de la PWA guarda los recursos de la aplicación y el ejemplo. Recargar la página descarta la lectura en curso. El nombre de archivo no viaja en el QR. El nombre al descargar se genera a partir del hash.
 
 ## Instalar y publicar
+
+La versión instalable usa siete archivos en total. Incluye la página HTML, un *service worker*, dos manifiestos de idioma y tres íconos.
+
+La versión alojada en roberdam.com carga Google Tag Manager y Google Analytics cuando hay conexión para medir visitas. Las fotos se procesan en tu dispositivo. La edición portátil y la compilación de este repositorio no incluyen esas etiquetas.
 
 El ZIP de la PWA contiene los archivos estáticos de `dist/` en su raíz. Descomprimilo en un servidor HTTPS con MIME `application/wasm` para .wasm y `application/manifest+json` para .webmanifest. Puede alojarse en una subcarpeta. No se necesita backend. Abrí la URL desde el teléfono, esperá el punto verde y usá el menú de instalación del navegador o **Agregar a pantalla de inicio**. La versión HTML portátil es para uso local y no registra un service worker.
 

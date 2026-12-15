@@ -6,7 +6,7 @@ PhotoQR to the rescue! Turn your photos into QR codes you can print.
 
 A typical QR code takes you to a URL that points to a document. PhotoQR encodes the photo itself inside the code. You don’t need the internet to decode it. Your photo lives on paper, just like a regular photograph. And yes, it’s in full color!
 
-The app fits in a single HTML file. You can also install the web version on your device as a Progressive Web App (PWA).
+Download [PhotoQr.html](PhotoQr.html) to create and decode photo codes offline in a desktop browser. This portable edition is a single, self-contained file. To install PhotoQr as a Progressive Web App (PWA), open the [web edition](https://roberdam.com/photoqr/?lang=en) over HTTPS.
 
 [Open PhotoQr in English](https://roberdam.com/photoqr/?lang=en) · [Abrir en español](https://roberdam.com/photoqr/) · [Documentación en español](README.es.md)
 
@@ -50,7 +50,8 @@ Choose **Develop → View in AR** and point the camera at the print. Keep all fo
 ## Offline use and privacy
 
 - **Portable file** — Download [PhotoQr.html](PhotoQr.html) using GitHub’s **Download raw file** button and open it in a desktop browser. It includes the codecs, scripts, styles, fonts and sample images.
-- **Installed app** — Open the HTTPS version, wait for the offline-ready message in Settings, then use your browser’s install or home-screen option. The web edition adds a service worker, manifests and app icons. Camera access requires permission.
+- **Installed app** — Open the HTTPS version, wait for the offline-ready message in Settings, then use your browser’s install or home-screen option. The installable build uses seven files — the HTML page, a service worker, two language manifests and three icons. The portable file does not register a service worker. Camera access requires permission.
+- **Analytics** — The version hosted on roberdam.com loads Google Tag Manager and Google Analytics when online to measure visits. The portable file and the build from this repository do not include those tags.
 - **Privacy** — Image processing stays on your device. Anyone with the printed code can recover the picture. The code is not encrypted. Save your photos before closing or reloading the page because the camera roll lives in memory.
 
 ## Build and test
