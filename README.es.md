@@ -8,7 +8,7 @@ A diferencia de un codigo QR normal que se transforma en un URL que redirige a u
 
 La app es una PWA que esta en una sola hoja html y puedes instalarla en tu dispositivo como una app.
 
-Al abrir la PWA se ve una cámara instantánea sobre una mesa. No hace falta permiso de cámara para probar el disparador rojo con la foto de muestra. Para empezar con la versión portátil, abrí [PhotoQr.html](PhotoQr.html) en Chrome de escritorio. Para instalarla en un móvil, serví la carpeta [dist](dist) por HTTPS y agregá la aplicación a la pantalla de inicio. Si ya tenías la versión anterior en caché, cerrá las pestañas de PhotoQr y abrí la app otra vez.
+Al abrir la PWA se ve una cámara instantánea sobre una mesa. No hace falta permiso de cámara para probar el disparador rojo con la foto de muestra. Para empezar con la versión portátil, abrí [PhotoQr.html](PhotoQr.html) en Chrome de escritorio. Para instalarla en un móvil, serví la carpeta `dist` por HTTPS y agregá la aplicación a la pantalla de inicio. Si ya tenías la versión anterior en caché, cerrá las pestañas de PhotoQr y abrí la app otra vez.
 
 ## Idioma
 
@@ -54,7 +54,7 @@ El MVP transporta los bytes de una imagen JPEG XL dentro de uno o varios código
 
 ## Impresión láser en un solo símbolo
 
-Los perfiles **Láser · 7 KiB** y **Láser · 14 KiB** guardan una imagen en una matriz monocroma propia. Consultá [las hojas de impresión, el procedimiento y la especificación óptica](PAPEL.md). La lectura requiere la versión actualizada de PhotoQr.
+Los perfiles **Láser · 7 KiB** y **Láser · 14 KiB** guardan una imagen en una matriz monocroma propia. Consultá [las hojas de impresión, el procedimiento y la especificación óptica](PAPEL.es.md). La lectura requiere la versión actualizada de PhotoQr.
 
 ### Probar el conversor en un minuto
 
