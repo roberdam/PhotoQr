@@ -20,9 +20,7 @@ Al abrir un enlace, `?lang=en` selecciona inglés. Sin ese parámetro, con `?lan
 
 ## Del papel a la realidad aumentada
 
-[![La cámara lee el código impreso y superpone en el papel la foto a color de una taza amarilla](docs/photoqr-ar.gif)](docs/photoqr-ar.mp4)
-
-[Ver la demo completa · 15 segundos, MP4 sin sonido](docs/photoqr-ar.mp4)
+![La cámara lee el código impreso y superpone en el papel la foto a color de una taza amarilla](docs/photoqr-ar.gif)
 
 ## Cámara y revelado
 

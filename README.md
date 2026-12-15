@@ -17,7 +17,7 @@ The app fits in a single HTML file. You can also install the web version on your
 
 ## Use VR to view the decoded photo
 
-[![The camera scans a printed code and overlays a full-color photo of a yellow mug on the paper](docs/photoqr-ar.gif)](docs/photoqr-ar.mp4)
+![The camera scans a printed code and overlays a full-color photo of a yellow mug on the paper](docs/photoqr-ar.gif)
 
 ## Try it without a printer
 
