@@ -18,6 +18,12 @@ El botón **EN** o **ES** cambia el idioma de la cámara, el revelado y las herr
 
 Al abrir un enlace, `?lang=en` selecciona inglés. Sin ese parámetro, con `?lang=es` o con un idioma desconocido se usa español. También podés combinar parámetros, por ejemplo [herramientas en inglés](https://roberdam.com/photoqr/?tools=1&lang=en) e [impresión de 7 KiB en inglés](https://roberdam.com/photoqr/?papel=7&lang=en). Para compartir el idioma elegido, copiá la URL. Los datos de la foto se quedan en tu dispositivo.
 
+## Del papel a la realidad aumentada
+
+[![La cámara lee el código impreso y superpone en el papel la foto a color de una taza amarilla](docs/photoqr-ar.gif)](docs/photoqr-ar.mp4)
+
+[Ver la demo completa · 15 segundos, MP4 sin sonido](docs/photoqr-ar.mp4)
+
 ## Cámara y revelado
 
 1. **Activar cámara** enciende el visor en vivo. El botón de giro solicita la otra cámara. **Cargar foto** reemplaza el visor con una foto de tu dispositivo. La rueda cambia entre natural, cálido y blanco y negro. La cuadrícula es una guía opcional y el altavoz silencia los sonidos mecánicos.

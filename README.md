@@ -15,6 +15,12 @@ The app fits in a single HTML file. You can also install the web version on your
   <img src="output/vistas/revelado-movil-en.png" width="42%" alt="Developed sunset photo and controls for saving the JPEG XL or viewing a code in AR">
 </p>
 
+## Watch the print come to life
+
+[![The camera scans a printed code and overlays a full-color photo of a yellow mug on the paper](docs/photoqr-ar.gif)](docs/photoqr-ar.mp4)
+
+[Watch the full AR demo · 15 seconds, silent MP4](docs/photoqr-ar.mp4)
+
 ## Try it without a printer
 
 1. Open [PhotoQr](https://roberdam.com/photoqr/?lang=en). Press the red shutter to use the sample photo, or choose **Load photo** to pick your own.
